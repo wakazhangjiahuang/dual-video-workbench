@@ -44,7 +44,10 @@ function go(p,k){
  const next=url(p,k);
  if(location.hash===next)draw();else location.hash=next;
 }
-function field(label,control){return join(E('label',undefined,'field'),E('span',label),control)}
+function field(label,control){
+ if(!control.hasAttribute('aria-label'))control.setAttribute('aria-label',label);
+ return join(E('label',undefined,'field'),E('span',label),control);
+}
 function input(type,value){const e=E('input');e.type=type;e.value=value??'';return e}
 function select(options,value){
  const e=E('select');
@@ -784,9 +787,10 @@ async function exportHandoff(kind,item){
  try{
   let data,files;
   if(kind==='project'){
-   const assetIds=[...new Set(item.clips.flatMap(clip=>clip.assets))];
-   files=await Promise.all(assetIds.map(async assetId=>[assetId,sessionFiles.get(assetId)||await STORE.assetRead(assetId),state.assets[assetId]?.name||assetId]));
    const project=structuredClone(item);
+   project.id=project.sourceProjectId||project.id;
+   const assetIds=[...new Set(project.clips.flatMap(clip=>clip.assets))];
+   files=await Promise.all(assetIds.map(async assetId=>[assetId,sessionFiles.get(assetId)||await STORE.assetRead(assetId),state.assets[assetId]?.name||assetId]));
    data={project,instructions:C.projectText(project,state.assets)};
   }else{
    const whole=get(item.videoId);

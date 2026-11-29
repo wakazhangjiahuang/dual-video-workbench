@@ -13,3 +13,6 @@ dialog{border:1px solid var(--stroke);border-radius:16px;background:white;color:
 .mediaBox>.actions{width:100%;justify-content:center;padding:8px;background:#171b28}
 .mediaBox>.actions button{color:#fff;background:#2b3245;border-color:#4d5870}
 @media(max-width:760px){.header-actions{margin:0}.header-actions button{font-size:12px}}
+.mediaBox,.stage-area{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.mediaBox:has(>video){grid-template-rows:minmax(0,1fr) auto}
+.mediaBox>video,.mediaBox>canvas,.stage-area>canvas{min-width:0;min-height:0}

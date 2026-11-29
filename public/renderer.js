@@ -63,7 +63,7 @@ function words(str){
  return s.includes('/')?s.split('/').map(x=>x.trim()).filter(Boolean):(/\s/.test(s)?s.split(/\s+/):s.match(/.{1,4}/gu)||[]);
 }
 function reveal(ctx,clip,w,h,images,time){
- if(images[0])drawImage(ctx,images[0],w*.57,h*.17,w*.36,h*.66,'contain');
+ if(images[0])drawImage(ctx,images[0],w*.57,h*.17,w*.36,h*.66,clip.fit||'contain');
  const p=clip.params||{},starter=Number(p.start??10),gap=Number(p.gap??4),rise=Number(p.rise??20),blur=Number(p.blur??18),span=Number(p.span??22);
  const color=clip.ink||'#16213b';
  const row=(text,y,scale,start,step,dy,b,frames)=>{
