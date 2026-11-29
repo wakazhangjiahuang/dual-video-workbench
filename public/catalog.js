@@ -71,7 +71,7 @@ function makeClip(item,styleKey){
  return {engine:'shot',key:item.id,title:item.title,template:selected?.key||item.key,version:item.version+' · 2D 改编',duration:4,params:{start:10,gap:4,rise:20,blur:18,span:22,subStart:34,subGap:2.4},assets:[],text:'把想法 / 变成 / 作品',subtitle:'画面与文字 / 错峰入场',fit:'contain',background:'#f3ede1',ink:'#2c2731'};
 }
 function recipe(item,style,phase){
- const prefix='【'+item.title+'】\n来源：'+sourceNames[item.origin]+' · '+item.key+'\n版本：'+item.version;
+ const prefix='【'+item.title+'】\n来源：'+sourceNames[item.origin]+' · '+(item.sourceTitle||item.key||item.number)+'\n版本：'+item.version;
  if(item.fields)return [prefix,'编号：'+item.number,'资源分类：'+T.path(T.leaf(item)),AN.textFor(item.fields)].join('\n\n');
  if(item.kind==='audio')return [prefix,'音频：'+item.audio,'用途：'+item.desc,'来源与使用说明：'+item.originalSource].join('\n');
  if(item.snapshot)return projectText({name:item.title,ratio:item.ratio||'16:9',clips:[item.snapshot]},{});
